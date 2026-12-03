@@ -1,0 +1,42 @@
+name: Live figures
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["build/**", "fonts/**", ".github/workflows/live.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install -r build/requirements.txt
+      - run: python build/build.py live --out live
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # The figures go to a branch of their own, as one commit that is replaced
+      # each day, so the history of main holds only changes made by hand.
+      - name: Publish to the live branch
+        working-directory: live
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b live
+          git config user.name "Nikhil Reddy Gogu"
+          git config user.email "139993223+NikhilGogu@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Live figures"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" live
