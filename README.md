@@ -7,6 +7,21 @@
 
 [nikhil.chat](https://www.nikhil.chat) · [LinkedIn](https://www.linkedin.com/in/nikhilgogu/) · [ORCID](https://orcid.org/0009-0006-5331-1082) · [Kaggle](https://www.kaggle.com/nikhilreddygogu) · [X](https://x.com/nikhildotchat)
 
+## Question answering
+
+### [IEEE Computational Intelligence Society Challenge 2026](https://cis.taskforce.ieee.org/gpais/tc-domain-qa-llms/)
+
+Finalist with a solo entry, second of 125 in Phase 1. The system finds the right passages in long technical reports, and a language model answers from them.
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ieee-dark.svg">
+  <img src="assets/ieee-light.svg" width="100%" alt="The system searches long technical reports, keeps the passages that matter, and a language model answers from them. A solo entry, it came second of 125 in Phase 1.">
+</picture>
+</p>
+
+The challenge puts expert questions from two specialist fields to a language model: a particle accelerator facility under construction in Granada, Spain, and AI research papers. The entry reads the source PDFs on the organisers' server, with no internet access and a fixed time limit.
+
 ## Real-time systems
 
 Three entries in the QNX Global Hackathon 2026, built on QNX OS 8.0 with [Yashaswin Puranik](https://github.com/puranikyashaswin).
