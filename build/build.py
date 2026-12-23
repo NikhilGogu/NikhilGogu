@@ -15,14 +15,14 @@ from canfd import can_fd
 from canvas import THEMES
 from data import fetch
 from ferrotensor import ferrotensor
+from gemma import gemma
 from hero import hero
 from ieee import ieee
-from measurefirst import measure_first
 from qnxmcp import qnx_mcp
 from tracestudio import trace_studio
 
 ROOT = Path(__file__).resolve().parent.parent
-STATIC = {"ieee": ieee, "trace-studio": trace_studio, "can-fd": can_fd, "qnx-mcp": qnx_mcp, "measure-first": measure_first}
+STATIC = {"ieee": ieee, "gemma": gemma, "trace-studio": trace_studio, "can-fd": can_fd, "qnx-mcp": qnx_mcp}
 
 
 def write(folder: Path, name: str, draw) -> None:

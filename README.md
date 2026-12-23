@@ -7,7 +7,7 @@
 
 [nikhil.chat](https://www.nikhil.chat) · [LinkedIn](https://www.linkedin.com/in/nikhilgogu/) · [ORCID](https://orcid.org/0009-0006-5331-1082) · [Kaggle](https://www.kaggle.com/nikhilreddygogu) · [X](https://x.com/nikhildotchat)
 
-## Question answering
+## Language models
 
 ### [IEEE Computational Intelligence Society Challenge 2026](https://cis.taskforce.ieee.org/gpais/tc-domain-qa-llms/)
 
@@ -21,6 +21,34 @@ Finalist with a solo entry, second of 125 in Phase 1. The system finds the right
 </p>
 
 The challenge puts expert questions from two specialist fields to a language model: a particle accelerator facility under construction in Granada, Spain, and AI research papers. The entry reads the source PDFs on the organisers' server, with no internet access and a fixed time limit.
+
+### [Google DeepMind Gemma 4 Developer Agent Competition 2026](https://www.kaggle.com/competitions/gemma-4-developer-agent)
+
+5th of 863 teams on the [small-model leaderboard](https://www.kaggle.com/code/ryanholbrook/gemma-4-developer-agent-small-model-leaderboard), tied on score with 1st place. Solo entry. A small Gemma model tries each coding task five times; the repository's own tests and a vote decide which changes stay.
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/gemma-dark.svg">
+  <img src="assets/gemma-light.svg" width="100%" alt="A small Gemma model tries each coding task five times. The repository's own tests rule out the tries that break something, and a vote among the rest decides which changes stay. The entry placed 5th of 863 teams on the small-model leaderboard, tied on score with 1st place.">
+</picture>
+</p>
+
+On held-out tasks this solved a third more than a single try.
+
+[Test bench and paper](https://github.com/NikhilGogu/measure-first)
+
+### [Ferrotensor](https://github.com/puranikyashaswin/ferrotensor)
+
+A pure-Rust GPU ML framework by Yashaswin Puranik: tensors, autograd and LoRA fine-tuning on Metal, Vulkan and DX12 through wgpu and hand-written WGSL kernels. My merged pull requests export Qwen2 checkpoints, SentencePiece tokenizers and LoRA adapters to GGUF, compute class-id `nll_loss` on the GPU, and skip the stores of dead intermediates in fused chains.
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NikhilGogu/NikhilGogu/live/ferrotensor-dark.svg">
+  <img src="https://raw.githubusercontent.com/NikhilGogu/NikhilGogu/live/ferrotensor-light.svg" width="100%" alt="My pull requests most recently merged into Ferrotensor.">
+</picture>
+</p>
+
+[Merged pull requests](https://github.com/puranikyashaswin/ferrotensor/pulls?q=is%3Apr+author%3ANikhilGogu+is%3Amerged) · [ferrotensor.dev](https://ferrotensor.dev)
 
 ## Real-time systems
 
@@ -70,33 +98,3 @@ Lets an AI coding agent build, run and debug programs on QNX 8.0 through 21 type
 In 50 stuck test runs, plain SSH left all 50 programs running; qnx-mcp left none. Given 40 cases where the core file on the target did not belong to the run being debugged, `gdb` warned that the core might not match and printed a stack anyway, and none of the 40 stacks was right. qnx-mcp refused all 40 and said why.
 
 [Demo video](https://youtu.be/rCrVUkZvt9k) · [Codelab](https://nikhil-qnx-codelabs.pages.dev/qnx-mcp-agent-target/) · [Devpost](https://devpost.com/software/qnx-mcp-give-your-ai-coding-agent-a-qnx-target)
-
-## Machine learning
-
-### [Measure first](https://github.com/NikhilGogu/measure-first)
-
-Code, task lists and paper for "Measure first: local scoring and training for small Gemma 4 coding agents" (Gemma 4 Developer Agent Competition, paper track). A task counts only when it passes two controls: the reference patch must pass and an empty patch must fail.
-
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/measure-first-dark.svg">
-  <img src="assets/measure-first-light.svg" width="100%" alt="Of the competition's 129 public tasks, 50 pass both controls. On those 50 tasks, Gemma 4 E4B resolved 3 with the starter agent and 7 with cx. The release also lists 86 evaluation tasks, one per repository, and 3,046 training tasks from other repositories.">
-</picture>
-</p>
-
-The release lists 86 SWE-rebench evaluation tasks, one per repository, and 3,046 training tasks that share no repository with them. It includes cx, a tool that finds, shows and replaces code by reference with a compile check, and a LoRA trainer for the QAT checkpoints.
-
-[Paper](https://github.com/NikhilGogu/measure-first/blob/main/paper/paper.pdf)
-
-### [Ferrotensor](https://github.com/puranikyashaswin/ferrotensor)
-
-A pure-Rust GPU ML framework by Yashaswin Puranik: tensors, autograd and LoRA fine-tuning on Metal, Vulkan and DX12 through wgpu and hand-written WGSL kernels. My merged pull requests export Qwen2 checkpoints, SentencePiece tokenizers and LoRA adapters to GGUF, compute class-id `nll_loss` on the GPU, and skip the stores of dead intermediates in fused chains.
-
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NikhilGogu/NikhilGogu/live/ferrotensor-dark.svg">
-  <img src="https://raw.githubusercontent.com/NikhilGogu/NikhilGogu/live/ferrotensor-light.svg" width="100%" alt="My pull requests most recently merged into Ferrotensor.">
-</picture>
-</p>
-
-[Merged pull requests](https://github.com/puranikyashaswin/ferrotensor/pulls?q=is%3Apr+author%3ANikhilGogu+is%3Amerged) · [ferrotensor.dev](https://ferrotensor.dev)
